@@ -120,10 +120,13 @@ alias v="xclip -o -selection clipboard"
 # fd-find alias
 alias fd="fdfind"
 
-. "$HOME/.local/bin/env"
-
 # Diceware alias
 alias diceware='hexdump -b -n 4 /dev/urandom | tr -d " 07" | tail -c 8 | head -n 1  | tr -d "\n"'
+
+# git aliases
+alias gts='git status'
+alias gl='git log'
+alias g1='git diff HEAD~1'
 
 # Custom tmux automations
 source ~/code/dotfiles/tmux.sh
@@ -158,4 +161,6 @@ export NVM_DIR="$HOME/.nvm"
 
 # Add /usr/share/games to PATH
 export PATH=$PATH:/usr/games
+
+. "$HOME/.local/bin/env"
 
