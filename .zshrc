@@ -1,21 +1,3 @@
-shell_opened_today=$(cat $HOME/code/dotfiles/shell_opened_today)
-if [ $shell_opened_today -eq 0 ]; then
-	cow-programmer-proverb
-	echo -n 1 > $HOME/code/dotfiles/shell_opened_today
-fi
-
-
-
-# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
-# Initialization code that may require console input (password prompts, [y/n]
-# confirmations, etc.) must go above this block; everything else may go below.
-if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
-fi
-
-# If you come from bash you might have to change your $PATH.
-# export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH
-
 # Path to your Oh My Zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
 
@@ -23,7 +5,7 @@ export ZSH="$HOME/.oh-my-zsh"
 # load a random theme each time Oh My Zsh is loaded, in which case,
 # to know which specific one was loaded, run: echo $RANDOM_THEME
 # See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
-ZSH_THEME="powerlevel10k/powerlevel10k"
+ZSH_THEME="agnoster"
 
 # Set list of themes to pick from when loading at random n
 # Setting this variable when ZSH_THEME=random will cause zsh to load
@@ -85,7 +67,10 @@ ZSH_THEME="powerlevel10k/powerlevel10k"
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git)
+plugins=(
+	git
+	zsh-autosuggestions
+)
 
 source $ZSH/oh-my-zsh.sh
 
@@ -101,6 +86,11 @@ export EDITOR=vi
 # Compilation flags
 # export ARCHFLAGS="-arch $(uname -m)"
 
+
+###		  ###
+# THE UTILS #
+###		  ###
+
 # Set personal aliases, overriding those provided by Oh My Zsh libs,
 # plugins, and themes. Aliases can be placed here, though Oh My Zsh
 # users are encouraged to define aliases within a top-level file in
@@ -110,15 +100,8 @@ export EDITOR=vi
 # For a full list of active aliases, run `alias`.
 
 # Eza alias (suggested by @jakubmanczak)
-alias lf="eza -lh --git"
+alias la="eza -lAh --git"
 alias lr="eza -lh --git --sort=modified"
-eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
-
-# Source Cargo environmental variables
-. "$HOME/.cargo/env"
-
-# Add tesseract to PATH
-export PATH=$PATH:/home/matthew/code/craftspire/crafty/.venv/lib/python3.11/site-packages/tesseract
 
 # stupid kill alias
 alias kys='kill'
@@ -126,15 +109,53 @@ alias kys='kill'
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
-alias default='bash ~/code/dotfiles/enter_default_mode.sh'
-
 alias kali='bash ~/code/dotfiles/launch-kali-vm.sh'
 alias debian='bash ~/code/dotfiles/launch-debian-vm.sh'
 
 # xclip aliases for easy terminal copying/pasting
 alias c="xclip -selection clipboard"
 alias cc="xclip"
-alias v="xclip -o"
+alias v="xclip -o -selection clipboard"
 
 # fd-find alias
 alias fd="fdfind"
+
+. "$HOME/.local/bin/env"
+
+# Diceware alias
+alias diceware='hexdump -b -n 4 /dev/urandom | tr -d " 07" | tail -c 8 | head -n 1  | tr -d "\n"'
+
+# Custom tmux automations
+source ~/code/dotfiles/tmux.sh
+
+# fzf fuzzy completion + key bindings (Ctrl+R history search, Ctrl+T file search, Alt+C cd)
+[ -f /usr/share/doc/fzf/examples/key-bindings.zsh ] && source /usr/share/doc/fzf/examples/key-bindings.zsh
+[ -f /usr/share/doc/fzf/examples/completion.zsh ] && source /usr/share/doc/fzf/examples/completion.zsh
+
+### 	  ###
+# THE LOOKS #
+###       ###
+
+# Kali-style two-line prompt, built on top of agnoster's build_prompt
+PROMPT='%{%f%b%k%}%F{#81a1c1}┌──%f$(build_prompt)
+%F{#81a1c1}└─%f%(!.#.$)%{%f%}%b '
+
+# Change of the autosuggestion color installed per https://github.com/zsh-users/zsh-autosuggestions
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#5e81ac"
+
+
+###	 	 	 							  ###
+# Dependencies (might be machine-dependent) #
+###	 	 	 							  ###
+
+# nvm setup (relates to node.js)
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
+# Source Cargo environmental variables
+. "$HOME/.cargo/env"
+
+# Add /usr/share/games to PATH
+export PATH=$PATH:/usr/games
+
