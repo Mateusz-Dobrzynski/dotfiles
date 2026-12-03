@@ -140,11 +140,11 @@ source ~/code/dotfiles/tmux.sh
 ###       ###
 
 # Kali-style two-line prompt, built on top of agnoster's build_prompt
-PROMPT='%{%f%b%k%}%F{#81a1c1}┌──%f$(build_prompt)
-%F{#81a1c1}└─%f%(!.#.$)%{%f%}%b '
+PROMPT='%{%f%b%k%}%F{109}┌──%f$(build_prompt)
+%F{109}└─%f%(!.#.$)%{%f%}%b '
 
 # Change of the autosuggestion color installed per https://github.com/zsh-users/zsh-autosuggestions
-ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#5e81ac"
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=67"
 
 
 ###	 	 	 							  ###
