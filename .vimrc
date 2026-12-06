@@ -2,14 +2,15 @@
 set tabstop=4
 set shiftwidth=4 smarttab
 
+syntax on
+
 " Show line numbers
 set number
 
 " Allow using arrow keys
 set nocompatible
 
-" Add a status bar showing the filename
 set laststatus=2
-set statusline=%f "tail of the filename
-
+" Status bar indicating file name and cursor position
+set statusline=\ %f%=L%l\:C%c\ 
 
