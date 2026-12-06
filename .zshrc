@@ -109,9 +109,6 @@ alias kys='kill'
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
-alias kali='bash ~/code/dotfiles/launch-kali-vm.sh'
-alias debian='bash ~/code/dotfiles/launch-debian-vm.sh'
-
 # xclip aliases for easy terminal copying/pasting
 alias c="xclip -selection clipboard"
 alias cc="xclip"
@@ -127,9 +124,10 @@ alias diceware='hexdump -b -n 4 /dev/urandom | tr -d " 07" | tail -c 8 | head -n
 alias gts='git status'
 alias gl='git log'
 alias g1='git diff HEAD~1'
+alias gc='git commit'
+alias ga='git add'
 
-# Custom tmux automations
-source ~/code/dotfiles/tmux.sh
+alias xd='xdg-open'
 
 # fzf fuzzy completion + key bindings (Ctrl+R history search, Ctrl+T file search, Alt+C cd)
 [ -f /usr/share/doc/fzf/examples/key-bindings.zsh ] && source /usr/share/doc/fzf/examples/key-bindings.zsh
@@ -151,6 +149,9 @@ ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=67"
 # Dependencies (might be machine-dependent) #
 ###	 	 	 							  ###
 
+# Custom tmux automations
+source ~/code/dotfiles/tmux.sh
+
 # nvm setup (relates to node.js)
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
@@ -163,4 +164,6 @@ export NVM_DIR="$HOME/.nvm"
 export PATH=$PATH:/usr/games
 
 . "$HOME/.local/bin/env"
+
+alias kali='bash ~/code/dotfiles/launch-kali-vm.sh'
 
